@@ -125,7 +125,13 @@ function CoverGateOverlay({ isOpening, onOpen }) {
 
           <DiamondDivider />
 
-          <div className="cover-dates-line">{couple.datesBanner}</div>
+          <div className="cover-dates-stack" aria-label="शुभ विवाह एवं प्रीतिभोज तिथियां">
+            {couple.coverDateLines.map((line, i) => (
+              <div key={i} className="cover-date-row">
+                {line}
+              </div>
+            ))}
+          </div>
           <div className="cover-subline">{couple.coverSubtitle}</div>
 
           <button
@@ -144,29 +150,62 @@ function CoverGateOverlay({ isOpening, onOpen }) {
   );
 }
 
-function ParentsSection() {
+function NavkarSection() {
   const ref = useRef(null);
   const inView = useInView(ref, true);
-  const { couple, navkarMantra, parentsInvite } = weddingConfig;
+  const { couple, navkarMantra } = weddingConfig;
+
+  return (
+    <section
+      id="sec-navkar"
+      ref={ref}
+      className={`event-section sec-navkar ${inView ? 'in-view' : ''}`}
+      aria-label="नवकार मंत्र"
+    >
+      <img src="/assets/parents_scene.jpg" alt="" className="section-bg" />
+
+      <div className="section-content">
+        <div className="navkar-solo-wrap anim-item d1">
+          <h2 className="navkar-solo-title">{navkarMantra.heading}</h2>
+          <DiamondDivider />
+          <div className="navkar-solo-verse">
+            {navkarMantra.lines.map((line, i) => (
+              <div key={i}>{line}</div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="scroll-hint">{couple.scrollHint}</div>
+    </section>
+  );
+}
+
+function ParentsSection() {
+  const ref = useRef(null);
+  const inView = useInView(ref);
+  const { couple, divyaAashish, parentsInvite } = weddingConfig;
 
   return (
     <section
       id="sec-parents"
       ref={ref}
       className={`event-section sec-parents ${inView ? 'in-view' : ''}`}
-      aria-label="नवकार मंत्र एवं पारिवारिक निमंत्रण"
+      aria-label="दिव्य आशीष एवं पारिवारिक निमंत्रण"
     >
       <img src="/assets/parents_scene.jpg" alt="" className="section-bg" />
 
       <div className="section-content">
-        <div className="navkar-mantra-panel anim-item d1" aria-label="नवकार मंत्र">
-          <div className="navkar-mantra-title">{navkarMantra.heading}</div>
-          <div className="navkar-mantra-verse">
-            {navkarMantra.lines.map((line, i) => (
+        <div className="divya-aashish-block anim-item d1" aria-label="दिव्य आशीष">
+          <div className="divya-aashish-title">{divyaAashish.heading}</div>
+          <div className="divya-aashish-lines">
+            {divyaAashish.lines.map((line, i) => (
               <div key={i}>{line}</div>
             ))}
           </div>
         </div>
+
+        <DiamondDivider />
 
         <p className="parents-prose anim-item d2">
           <strong>{parentsInvite.brideParents}</strong>
@@ -577,6 +616,7 @@ export default function App() {
 
         {hasOpened && (
           <main ref={storyRef} className="scroll-story">
+            <NavkarSection />
             <ParentsSection />
             <CountdownSection />
             {weddingConfig.events.map((event) => (

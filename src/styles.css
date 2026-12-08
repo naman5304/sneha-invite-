@@ -192,7 +192,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 235px 62px 175px;
+  padding: 230px 58px 170px;
   text-align: center;
   transition: opacity 0.45s ease, transform 0.55s ease;
 }
@@ -209,7 +209,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
 }
 
 .cover-monogram-crest {
@@ -241,23 +241,32 @@ body {
 
 .cover-arch-names {
   font-family: var(--font-hindi-display);
-  font-size: clamp(1.85rem, 6.6vw, 2.25rem);
+  font-size: clamp(1.62rem, 5.8vw, 1.98rem);
   font-weight: 400;
   line-height: 1.2;
   color: #14595c;
   text-shadow: 0 2px 10px rgba(255, 255, 255, 0.95);
+  white-space: nowrap;
 }
 
 .cover-arch-names .name-pink { color: #c2366a; }
 .cover-arch-names .amp { color: #1e7857; font-size: 0.72em; font-family: var(--font-hindi-serif); font-weight: 700; }
 .cover-arch-names .name-turq { color: #116f78; }
 
-.cover-dates-line {
-  font-family: var(--font-hindi);
-  font-size: 0.95rem;
+.cover-dates-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 1px 0 2px;
+}
+
+.cover-date-row {
+  font-family: var(--font-hindi-serif);
+  font-size: 0.96rem;
   font-weight: 700;
-  color: #1e7857;
-  letter-spacing: 0.04em;
+  color: #b8315d;
+  line-height: 1.32;
 }
 
 .cover-subline {
@@ -296,7 +305,6 @@ body {
   overflow-x: hidden;
   scroll-snap-type: y proximity;
   scrollbar-width: none;
-  animation: mainFadeIn 0.65s ease forwards;
 }
 
 .scroll-story::-webkit-scrollbar {
@@ -333,10 +341,10 @@ body {
 /* Crisp scroll-triggered stagger */
 .anim-item {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(8px);
   transition:
-    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .event-section.in-view .anim-item {
@@ -344,12 +352,12 @@ body {
   transform: translateY(0);
 }
 
-.d1 { transition-delay: 0.02s; }
-.d2 { transition-delay: 0.05s; }
-.d3 { transition-delay: 0.09s; }
-.d4 { transition-delay: 0.13s; }
-.d5 { transition-delay: 0.17s; }
-.d6 { transition-delay: 0.21s; }
+.d1 { transition-delay: 0.01s; }
+.d2 { transition-delay: 0.03s; }
+.d3 { transition-delay: 0.05s; }
+.d4 { transition-delay: 0.07s; }
+.d5 { transition-delay: 0.09s; }
+.d6 { transition-delay: 0.11s; }
 
 /* ===================== EDITORIAL HINDI TYPOGRAPHY & CARDS ===================== */
 .prog-eyebrow {
@@ -611,68 +619,96 @@ body {
   50% { transform: translateX(-50%) translateY(4px); }
 }
 
-/* ===================== PAGE 2: NAVKAR MANTRA + PARENTS LINEAGE ===================== */
-.sec-parents .section-content {
-  padding-top: 168px;
+/* ===================== PAGE 2A: SOLO NAVKAR MANTRA PAGE ===================== */
+.sec-navkar {
+  justify-content: center;
+}
+
+.sec-navkar .section-content {
+  padding-top: 96px;
+  padding-bottom: 42px;
   max-width: 286px;
-  gap: 2.5px;
 }
 
-.navkar-mantra-panel {
+.navkar-solo-wrap {
   width: 100%;
-  max-width: 256px;
-  padding: 6px 9px;
-  margin-bottom: 4px;
-  border-radius: 14px;
-  background: rgba(255, 253, 251, 0.94);
-  border: 1.2px solid rgba(17, 130, 142, 0.4);
-  box-shadow:
-    inset 0 0 0 2.5px rgba(245, 198, 216, 0.35),
-    0 8px 20px rgba(17, 94, 102, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
-.navkar-mantra-title {
+.navkar-solo-title {
+  font-family: var(--font-hindi-display);
+  font-size: 2.05rem;
+  font-weight: 400;
+  color: #b83564;
+  text-shadow: 0 2px 10px rgba(255, 252, 248, 0.95);
+}
+
+.navkar-solo-verse {
   font-family: var(--font-hindi);
-  font-size: 0.8rem;
-  font-weight: 800;
-  color: #c94474;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 2.05;
+  color: #15666e;
+  text-shadow: 0 1px 8px rgba(255, 252, 248, 0.95);
+}
+
+/* ===================== PAGE 2B: DIVYA AASHISH + PARENTS LINEAGE ===================== */
+.sec-parents .section-content {
+  padding-top: 158px;
+  max-width: 282px;
+  gap: 2px;
+}
+
+.divya-aashish-block {
+  width: 100%;
   margin-bottom: 1px;
 }
 
-.navkar-mantra-verse {
+.divya-aashish-title {
+  font-family: var(--font-hindi-display);
+  font-size: 1.15rem;
+  color: #c2366a;
+  line-height: 1.15;
+  margin-bottom: 2px;
+}
+
+.divya-aashish-lines {
   font-family: var(--font-hindi);
-  font-size: 0.62rem;
-  font-weight: 600;
-  line-height: 1.34;
-  color: #175c61;
+  font-size: 10.2px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #116f78;
 }
 
 .parents-prose {
   font-family: var(--font-hindi);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.28;
   color: #194b50;
 }
 
 .parents-featured {
   font-family: var(--font-hindi-display);
-  font-size: 25px;
+  font-size: 23px;
   color: #c2366a;
-  line-height: 1.12;
+  line-height: 1.1;
 }
 
 .parents-lineage {
   font-family: var(--font-hindi);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 600;
   color: #116f78;
-  line-height: 1.24;
+  line-height: 1.22;
 }
 
 .parents-cred {
   font-family: var(--font-hindi);
-  font-size: 9px;
+  font-size: 8.5px;
   font-weight: 700;
   color: #1e7857;
   margin-bottom: 1px;
@@ -680,19 +716,19 @@ body {
 
 .parents-with {
   font-family: var(--font-hindi-serif);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   color: #1e7857;
 }
 
 .parents-closing {
-  margin-top: 2px;
+  margin-top: 1px;
   font-family: var(--font-hindi-serif);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   color: #b83b68;
   max-width: 248px;
-  line-height: 1.3;
+  line-height: 1.28;
 }
 
 /* ===================== PAGE 3: COUNTDOWN SECTION ===================== */

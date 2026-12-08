@@ -5,14 +5,17 @@
 export const weddingConfig = {
   couple: {
     bride: 'स्नेहा',
-    groom: 'उत्कर्ष',
-    groomFullName: 'उत्कर्ष बागरेचा',
+    groom: 'उत्कर्ष जी',
+    groomFullName: 'उत्कर्ष जी बागरेचा',
     groomQualification: 'एफ.आई.ए., क्वालिफाइड एक्चुअरी · आई.एफ.ओ.ए. लंदन',
     monogramLeft: 'स्ने',
     monogramRight: 'उ',
     coverEyebrow: 'शुभ विवाह आमंत्रण',
-    coverNamesLine: 'स्नेहा एवं उत्कर्ष',
-    datesBanner: '८ – १० फरवरी २०२७',
+    coverNamesLine: 'स्नेहा एवं उत्कर्ष जी',
+    coverDateLines: [
+      'पाणिग्रहण - १० फरवरी २०२७',
+      'प्रीतिभोज - ९ फरवरी २०२७',
+    ],
     coverSubtitle: 'मांगलिक परिणयोत्सव एवं परिधान निर्देशिका',
     openCtaLabel: '✦ आमंत्रण खोलें ✦',
     scrollHint: 'नीचे स्क्रॉल करें ↓',
@@ -38,6 +41,15 @@ export const weddingConfig = {
   audio: {
     src: '/audio/theme.mp4',
     title: 'मधुर संगीत',
+  },
+
+  divyaAashish: {
+    heading: 'दिव्य आशीष',
+    lines: [
+      'स्व. सुगनी बाई लिखमीचंदजी',
+      'सूरज बाई स्व. इंदरचंदजी',
+      'मंजू बाई स्व. चैनराजजी के आशीर्वाद से',
+    ],
   },
 
   parentsInvite: {
@@ -164,7 +176,7 @@ export const weddingConfig = {
     eyebrow: 'स्नेह एवं आत्मीयता सहित',
     warmNote: 'आपके शुभागमन की प्रतीक्षा रहेगी!',
     familyHeading: 'बांठिया एवं जिनानी परिवार',
-    signOffNames: 'स्नेहा एवं उत्कर्ष',
+    signOffNames: 'स्नेहा एवं उत्कर्ष जी',
     peeharPaksha: {
       label: 'पीहर पक्ष :',
       names:
