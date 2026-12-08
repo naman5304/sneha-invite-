@@ -185,4 +185,10 @@ export const weddingConfig = {
     blessingsNote: 'केवल आपका स्नेह और आशीर्वाद',
     replayCta: '✦ पुनः मुख्य पृष्ठ देखें ✦',
   },
+
+  credit: {
+    prefix: 'E-Invite by',
+    handle: '@the_creativeedge.in',
+    url: 'https://www.instagram.com/the_creativeedge.in/',
+  },
 };

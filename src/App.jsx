@@ -435,7 +435,7 @@ function MapLocationSection() {
 function FinaleSection({ onReplayCover }) {
   const ref = useRef(null);
   const inView = useInView(ref);
-  const { closing, events } = weddingConfig;
+  const { closing, events, credit } = weddingConfig;
 
   return (
     <section
@@ -483,6 +483,18 @@ function FinaleSection({ onReplayCover }) {
         <button type="button" className="btn-replay anim-item d6" onClick={onReplayCover}>
           {closing.replayCta}
         </button>
+
+        <div className="footer-credit anim-item d6">
+          <span>{credit.prefix} </span>
+          <a
+            href={credit.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-credit-link"
+          >
+            {credit.handle}
+          </a>
+        </div>
       </div>
     </section>
   );
